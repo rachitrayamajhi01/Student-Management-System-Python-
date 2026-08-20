@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Create Course Offering{% endblock %}
+{% block content %}
+<h2 class="mb-4">Create Course Offering</h2>
+
+<div class="card p-4">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Course *</label>
+                <select name="course_id" class="form-select" required>
+                    <option value="">-- Select a course --</option>
+                    {% for c in courses %}
+                    <option value="{{ c.course_id }}">{{ c.course_code }} — {{ c.course_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Lecturer *</label>
+                <select name="lecturer_id" class="form-select" required>
+                    <option value="">-- Select a lecturer --</option>
+                    {% for l in lecturers %}
+                    <option value="{{ l.lecturer_id }}">{{ l.first_name }} {{ l.last_name }} ({{ l.department }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Semester *</label>
+                <select name="semester" class="form-select" required>
+                    <option value="">-- Select --</option>
+                    <option value="Spring">Spring</option>
+                    <option value="Summer">Summer</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Winter">Winter</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Academic Year *</label>
+                <input type="number" name="academic_year" class="form-control" min="2020" max="2100" required placeholder="e.g. 2026">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Capacity *</label>
+                <input type="number" name="capacity" class="form-control" min="1" required placeholder="e.g. 40">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Room</label>
+                <input type="text" name="room" class="form-control" placeholder="e.g. Room 201">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Schedule</label>
+                <input type="text" name="schedule" class="form-control" placeholder="e.g. Sunday & Tuesday, 10:00–11:30">
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Create Offering</button>
+            <a href="{{ url_for('admin.offerings_list') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ student.first_name }} {{ student.last_name }}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{{ student.first_name }} {{ student.last_name }}</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Profile</h5>
+            <table class="table table-sm mb-0">
+                <tr><th>Email</th><td>{{ student.email }}</td></tr>
+                <tr><th>Phone</th><td>{{ student.phone or '—' }}</td></tr>
+                <tr><th>Program</th><td>{{ student.program or '—' }}</td></tr>
+                <tr><th>Year Level</th><td>{{ student.year_level or '—' }}</td></tr>
+                <tr><th>Status</th><td>{{ student.status }}</td></tr>
+                <tr><th>Registered</th><td>{{ student.registration_date }}</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Academic Summary</h5>
+            <table class="table table-sm mb-0">
+                <tr><th>GPA</th><td>{{ gpa_info.gpa }}</td></tr>
+                <tr><th>Total Completed Credits</th><td>{{ gpa_info.total_credits }}</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<h4>Enrolment History</h4>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Course</th><th>Semester</th><th>Year</th><th>Status</th><th>Grade</th></tr></thead>
+            <tbody>
+                {% for h in history %}
+                <tr>
+                    <td>{{ h.course_code }} — {{ h.course_name }}</td>
+                    <td>{{ h.semester }}</td>
+                    <td>{{ h.academic_year }}</td>
+                    <td>{{ h.status }}</td>
+                    <td>{{ h.grade or '—' }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-3">No enrolment history.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<a href="{{ url_for('admin.students_list') }}" class="btn btn-outline-secondary mt-3">Back to Students</a>
+{% endblock %}

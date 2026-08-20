@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Enter Grade{% endblock %}
+{% block content %}
+<h2 class="mb-1">Enter Final Grade</h2>
+<p class="text-muted mb-4">{{ enrolment.first_name }} {{ enrolment.last_name }} &middot; {{ enrolment.course_code }} — {{ enrolment.course_name }}</p>
+
+<div class="card p-4" style="max-width: 480px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Completion Status</label>
+            <select name="completion_status" class="form-select">
+                <option value="Completed">Completed</option>
+                <option value="Failed">Failed</option>
+                <option value="Withdrawn">Withdrawn</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Grade</label>
+            <select name="grade" class="form-select" required>
+                <option value="">-- Select grade --</option>
+                {% for g in ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F'] %}
+                <option value="{{ g }}">{{ g }}</option>
+                {% endfor %}
+            </select>
+            <div class="form-text">
+                Grade scale: A=4.00, A-=3.70, B+=3.30, B=3.00, B-=2.70, C+=2.30, C=2.00, C-=1.70, D=1.00, F=0.00
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Grade</button>
+        <a href="{{ url_for('admin.enrolments_list') }}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

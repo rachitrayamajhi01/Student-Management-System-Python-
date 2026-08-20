@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Academic Performance Report{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <h2>Academic Performance Report</h2>
+    <button onclick="window.print()" class="btn btn-outline-secondary">Print</button>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Course</th><th>Students</th><th>Average GPA</th><th>Pass Rate</th></tr></thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ row.course_code }} — {{ row.course_name }}</td>
+                    <td>{{ row.total_students }}</td>
+                    <td>{{ row.average_gpa }}</td>
+                    <td>{{ row.pass_rate_percent }}%</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4" class="text-center text-muted py-4">No data available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('admin.reports') }}" class="btn btn-outline-secondary mt-3 no-print">Back to Reports</a>
+{% endblock %}

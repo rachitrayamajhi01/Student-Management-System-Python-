@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Student Enrolment Report{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <h2>Student Enrolment Report</h2>
+    <button onclick="window.print()" class="btn btn-outline-secondary">Print</button>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Student ID</th><th>Student Name</th><th>Course</th><th>Term</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ row.student_id }}</td>
+                    <td>{{ row.student_name }}</td>
+                    <td>{{ row.course_code }} — {{ row.course_name }}</td>
+                    <td>{{ row.semester }} {{ row.academic_year }}</td>
+                    <td>{{ row.status }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-4">No data available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('admin.reports') }}" class="btn btn-outline-secondary mt-3 no-print">Back to Reports</a>
+{% endblock %}

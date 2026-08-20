@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Enrolment History{% endblock %}
+{% block content %}
+<h2 class="mb-4">Enrolment History</h2>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Course</th><th>Lecturer</th><th>Term</th><th>Enrolment Date</th><th>Status</th><th>Grade</th></tr></thead>
+            <tbody>
+                {% for h in history %}
+                <tr>
+                    <td>{{ h.course_code }} — {{ h.course_name }}</td>
+                    <td>{{ h.lecturer_first_name }} {{ h.lecturer_last_name }}</td>
+                    <td>{{ h.semester }} {{ h.academic_year }}</td>
+                    <td>{{ h.enrolment_date }}</td>
+                    <td>
+                        {% if h.status == 'Enrolled' %}<span class="badge bg-primary">Current</span>
+                        {% elif h.status == 'Completed' %}<span class="badge bg-success">Completed</span>
+                        {% elif h.status == 'Dropped' %}<span class="badge bg-secondary">Dropped</span>
+                        {% else %}<span class="badge bg-warning text-dark">Withdrawn</span>{% endif %}
+                    </td>
+                    <td>{{ h.grade or '—' }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No enrolment history yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

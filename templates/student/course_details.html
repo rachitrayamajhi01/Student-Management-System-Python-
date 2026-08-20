@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ offering.course_code }} Details{% endblock %}
+{% block content %}
+<h2 class="mb-1">{{ offering.course_code }} — {{ offering.course_name }}</h2>
+<p class="text-muted mb-4">{{ offering.semester }} {{ offering.academic_year }}</p>
+
+<div class="card p-4 mb-4" style="max-width: 640px;">
+    <table class="table table-sm mb-0">
+        <tr><th style="width: 40%">Lecturer</th><td>{{ offering.lecturer_first_name }} {{ offering.lecturer_last_name }}</td></tr>
+        <tr><th>Credit Hours</th><td>{{ offering.credit_hours }}</td></tr>
+        <tr><th>Room</th><td>{{ offering.room or '—' }}</td></tr>
+        <tr><th>Schedule</th><td>{{ offering.schedule or '—' }}</td></tr>
+        <tr><th>Seats</th><td>{{ offering.enrolled_count }} / {{ offering.capacity }}</td></tr>
+        <tr>
+            <th>Prerequisites</th>
+            <td>
+                {% if prerequisites %}
+                    {% for p in prerequisites %}{{ p.course_code }} — {{ p.course_name }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+                {% else %}
+                None
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+<form action="{{ url_for('student.enrol', offering_id=offering.offering_id) }}" method="post" class="d-inline">
+    <button class="btn btn-primary" {{ 'disabled' if offering.enrolled_count >= offering.capacity }}>Enrol in this Course</button>
+</form>
+<a href="{{ url_for('student.available_courses') }}" class="btn btn-outline-secondary">Back to Courses</a>
+{% endblock %}

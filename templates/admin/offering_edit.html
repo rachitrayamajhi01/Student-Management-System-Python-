@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Edit Offering{% endblock %}
+{% block content %}
+<h2 class="mb-1">Edit Offering</h2>
+<p class="text-muted mb-4">{{ offering.course_code }} — {{ offering.course_name }} ({{ offering.semester }} {{ offering.academic_year }})</p>
+
+<div class="card p-4">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Lecturer *</label>
+                <select name="lecturer_id" class="form-select" required>
+                    {% for l in lecturers %}
+                    <option value="{{ l.lecturer_id }}" {{ 'selected' if l.lecturer_id == offering.lecturer_id }}>{{ l.first_name }} {{ l.last_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="Active" {{ 'selected' if offering.status == 'Active' }}>Active</option>
+                    <option value="Cancelled" {{ 'selected' if offering.status == 'Cancelled' }}>Cancelled</option>
+                    <option value="Completed" {{ 'selected' if offering.status == 'Completed' }}>Completed</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Capacity * (currently {{ offering.enrolled_count }} enrolled)</label>
+                <input type="number" name="capacity" class="form-control" min="1" required value="{{ offering.capacity }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Room</label>
+                <input type="text" name="room" class="form-control" value="{{ offering.room or '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Schedule</label>
+                <input type="text" name="schedule" class="form-control" value="{{ offering.schedule or '' }}">
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{{ url_for('admin.offerings_list') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

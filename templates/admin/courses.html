@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Manage Courses{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Courses</h2>
+    <a href="{{ url_for('admin.course_add') }}" class="btn btn-primary">+ Add Course</a>
+</div>
+
+<form method="get" class="mb-3 d-flex gap-2">
+    <input type="text" name="q" class="form-control" placeholder="Search by code, name, or department" value="{{ search }}">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+    {% if search %}<a href="{{ url_for('admin.courses_list') }}" class="btn btn-outline-secondary">Clear</a>{% endif %}
+</form>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Code</th><th>Name</th><th>Credits</th><th>Department</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td><strong>{{ c.course_code }}</strong></td>
+                    <td>{{ c.course_name }}</td>
+                    <td>{{ c.credit_hours }}</td>
+                    <td>{{ c.department or '—' }}</td>
+                    <td><span class="badge {{ 'badge-status-active' if c.status == 'Active' else 'badge-status-inactive' }}">{{ c.status }}</span></td>
+                    <td class="text-end">
+                        <a href="{{ url_for('admin.course_prerequisites', course_id=c.course_id) }}" class="btn btn-sm btn-outline-secondary">Prerequisites</a>
+                        <a href="{{ url_for('admin.course_edit', course_id=c.course_id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        {% if c.status == 'Active' %}
+                        <form action="{{ url_for('admin.course_deactivate', course_id=c.course_id) }}" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-warning">Deactivate</button>
+                        </form>
+                        {% else %}
+                        <form action="{{ url_for('admin.course_activate', course_id=c.course_id) }}" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-success">Activate</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No courses found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

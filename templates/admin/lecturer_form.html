@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add Lecturer' if mode == 'add' else 'Edit Lecturer' }}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{{ 'Add Lecturer' if mode == 'add' else 'Edit Lecturer' }}</h2>
+
+<div class="card p-4">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">First Name *</label>
+                <input type="text" name="first_name" class="form-control" required value="{{ lecturer.first_name if lecturer else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Last Name *</label>
+                <input type="text" name="last_name" class="form-control" required value="{{ lecturer.last_name if lecturer else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email *</label>
+                <input type="email" name="email" class="form-control" required value="{{ lecturer.email if lecturer else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" value="{{ lecturer.phone if lecturer else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Department</label>
+                <input type="text" name="department" class="form-control" value="{{ lecturer.department if lecturer else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Specialization</label>
+                <input type="text" name="specialization" class="form-control" value="{{ lecturer.specialization if lecturer else '' }}">
+            </div>
+            {% if mode == 'edit' %}
+            <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="Active" {{ 'selected' if lecturer and lecturer.status == 'Active' }}>Active</option>
+                    <option value="Inactive" {{ 'selected' if lecturer and lecturer.status == 'Inactive' }}>Inactive</option>
+                </select>
+            </div>
+            {% endif %}
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">{{ 'Add Lecturer' if mode == 'add' else 'Save Changes' }}</button>
+            <a href="{{ url_for('admin.lecturers_list') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

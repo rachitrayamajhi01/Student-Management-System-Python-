@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Administrator Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4 col-lg-2-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Students</div>
+            <div class="stat-number">{{ totals.total_students }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Courses</div>
+            <div class="stat-number">{{ totals.total_courses }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Lecturers</div>
+            <div class="stat-number">{{ totals.total_lecturers }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Active Offerings</div>
+            <div class="stat-number">{{ totals.active_offerings }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Enrolments</div>
+            <div class="stat-number">{{ totals.total_enrolments }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3"><a href="{{ url_for('admin.students_list') }}" class="btn btn-outline-primary w-100">Manage Students</a></div>
+    <div class="col-md-3"><a href="{{ url_for('admin.lecturers_list') }}" class="btn btn-outline-primary w-100">Manage Lecturers</a></div>
+    <div class="col-md-3"><a href="{{ url_for('admin.courses_list') }}" class="btn btn-outline-primary w-100">Manage Courses</a></div>
+    <div class="col-md-3"><a href="{{ url_for('admin.offerings_list') }}" class="btn btn-outline-primary w-100">Manage Offerings</a></div>
+    <div class="col-md-3"><a href="{{ url_for('admin.enrolments_list') }}" class="btn btn-outline-primary w-100">View Enrolments</a></div>
+    <div class="col-md-3"><a href="{{ url_for('admin.reports') }}" class="btn btn-outline-primary w-100">View Reports</a></div>
+</div>
+{% endblock %}

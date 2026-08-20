@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Available Courses{% endblock %}
+{% block content %}
+<h2 class="mb-4">Available Courses</h2>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Course</th><th>Lecturer</th><th>Term</th><th>Seats</th><th>Prerequisites</th><th></th></tr></thead>
+            <tbody>
+                {% for o in offerings %}
+                <tr>
+                    <td><strong>{{ o.course_code }}</strong> — {{ o.course_name }} <span class="text-muted small">({{ o.credit_hours }} cr)</span></td>
+                    <td>{{ o.lecturer_first_name }} {{ o.lecturer_last_name }}</td>
+                    <td>{{ o.semester }} {{ o.academic_year }}</td>
+                    <td>{{ o.enrolled_count }} / {{ o.capacity }}</td>
+                    <td>
+                        {% if o.prerequisites %}
+                            {% for p in o.prerequisites %}{{ p.course_code }}{% if not loop.last %}, {% endif %}{% endfor %}
+                            {% if o.prerequisites_met %}
+                            <span class="badge bg-success ms-1">Met</span>
+                            {% else %}
+                            <span class="badge bg-danger ms-1">Not Met</span>
+                            {% endif %}
+                        {% else %}
+                        <span class="text-muted">None</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ url_for('student.course_details', offering_id=o.offering_id) }}" class="btn btn-sm btn-outline-secondary">Details</a>
+                        <form action="{{ url_for('student.enrol', offering_id=o.offering_id) }}" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-primary" {{ 'disabled' if o.enrolled_count >= o.capacity or not o.prerequisites_met }}>Enrol</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No active course offerings right now.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

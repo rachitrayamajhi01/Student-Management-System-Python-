@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Welcome, {{ profile.first_name }}!</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Current Courses</div>
+            <div class="stat-number">{{ current|length }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Completed Courses</div>
+            <div class="stat-number">{{ completed_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Credits</div>
+            <div class="stat-number">{{ gpa_info.total_credits }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">GPA</div>
+            <div class="stat-number">{{ gpa_info.gpa }}</div>
+        </div>
+    </div>
+</div>
+
+<h4>My Current Courses</h4>
+<div class="card mb-4">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Course</th><th>Lecturer</th><th>Schedule</th></tr></thead>
+            <tbody>
+                {% for c in current %}
+                <tr>
+                    <td>{{ c.course_code }} — {{ c.course_name }}</td>
+                    <td>{{ c.lecturer_first_name }} {{ c.lecturer_last_name }}</td>
+                    <td>{{ c.schedule or '—' }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3" class="text-center text-muted py-3">You're not enrolled in any courses this term.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<a href="{{ url_for('student.available_courses') }}" class="btn btn-primary">Browse Available Courses ({{ available_count }})</a>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Course Offerings{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Course Offerings</h2>
+    <a href="{{ url_for('admin.offering_add') }}" class="btn btn-primary">+ Create Offering</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Course</th><th>Lecturer</th><th>Term</th><th>Room</th><th>Schedule</th><th>Enrolled</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for o in offerings %}
+                <tr>
+                    <td><strong>{{ o.course_code }}</strong> — {{ o.course_name }}</td>
+                    <td>{{ o.lecturer_first_name }} {{ o.lecturer_last_name }}</td>
+                    <td>{{ o.semester }} {{ o.academic_year }}</td>
+                    <td>{{ o.room or '—' }}</td>
+                    <td>{{ o.schedule or '—' }}</td>
+                    <td>{{ o.enrolled_count }} / {{ o.capacity }}</td>
+                    <td>
+                        <span class="badge {{ 'badge-status-active' if o.status == 'Active' else 'badge-status-inactive' }}">{{ o.status }}</span>
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ url_for('admin.offering_edit', offering_id=o.offering_id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8" class="text-center text-muted py-4">No course offerings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

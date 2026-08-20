@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Enrolments{% endblock %}
+{% block content %}
+<h2 class="mb-4">All Enrolments</h2>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Student</th><th>Course</th><th>Term</th><th>Enrolment Date</th><th>Status</th><th>Grade</th><th></th></tr></thead>
+            <tbody>
+                {% for e in enrolments %}
+                <tr>
+                    <td>{{ e.first_name }} {{ e.last_name }}</td>
+                    <td>{{ e.course_code }} — {{ e.course_name }}</td>
+                    <td>{{ e.semester }} {{ e.academic_year }}</td>
+                    <td>{{ e.enrolment_date }}</td>
+                    <td>{{ e.status }}</td>
+                    <td>{{ e.grade or '—' }}</td>
+                    <td class="text-end">
+                        {% if e.status == 'Enrolled' %}
+                        <a href="{{ url_for('admin.enrolment_grade', enrolment_id=e.enrolment_id) }}" class="btn btn-sm btn-outline-primary">Enter Grade</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">No enrolments yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

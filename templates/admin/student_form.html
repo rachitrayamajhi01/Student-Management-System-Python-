@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add Student' if mode == 'add' else 'Edit Student' }}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{{ 'Add Student' if mode == 'add' else 'Edit Student' }}</h2>
+
+<div class="card p-4">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">First Name *</label>
+                <input type="text" name="first_name" class="form-control" required value="{{ student.first_name if student else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Last Name *</label>
+                <input type="text" name="last_name" class="form-control" required value="{{ student.last_name if student else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email *</label>
+                <input type="email" name="email" class="form-control" required value="{{ student.email if student else '' }}">
+            </div>
+            {% if mode == 'add' %}
+            <div class="col-md-6">
+                <label class="form-label">Username *</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Password *</label>
+                <input type="password" name="password" class="form-control" minlength="6" required>
+                <div class="form-text">Minimum 6 characters. Will be securely hashed before storage.</div>
+            </div>
+            {% endif %}
+            <div class="col-md-6">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" name="date_of_birth" class="form-control" value="{{ student.date_of_birth if student else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Gender</label>
+                <select name="gender" class="form-select">
+                    <option value="">-- Select --</option>
+                    <option value="Male" {{ 'selected' if student and student.gender == 'Male' }}>Male</option>
+                    <option value="Female" {{ 'selected' if student and student.gender == 'Female' }}>Female</option>
+                    <option value="Other" {{ 'selected' if student and student.gender == 'Other' }}>Other</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" value="{{ student.phone if student else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Program</label>
+                <input type="text" name="program" class="form-control" value="{{ student.program if student else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Year Level</label>
+                <input type="number" name="year_level" min="1" max="8" class="form-control" value="{{ student.year_level if student else '' }}">
+            </div>
+            {% if mode == 'edit' %}
+            <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    {% for opt in ['Active', 'Inactive', 'Graduated', 'Suspended'] %}
+                    <option value="{{ opt }}" {{ 'selected' if student and student.status == opt }}>{{ opt }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            <div class="col-12">
+                <label class="form-label">Address</label>
+                <input type="text" name="address" class="form-control" value="{{ student.address if student else '' }}">
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">{{ 'Add Student' if mode == 'add' else 'Save Changes' }}</button>
+            <a href="{{ url_for('admin.students_list') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

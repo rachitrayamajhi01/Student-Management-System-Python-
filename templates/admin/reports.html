@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h2 class="mb-4">Reports</h2>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <a href="{{ url_for('admin.report_course_enrolment') }}" class="card p-3 text-decoration-none text-dark h-100">
+            <h5>Course Enrolment Report</h5>
+            <p class="text-muted small mb-0">Enrolled students, capacity, and available seats per offering.</p>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('admin.report_student_enrolment') }}" class="card p-3 text-decoration-none text-dark h-100">
+            <h5>Student Enrolment Report</h5>
+            <p class="text-muted small mb-0">Every student's enrolments across all terms.</p>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('admin.report_course_popularity') }}" class="card p-3 text-decoration-none text-dark h-100">
+            <h5>Course Popularity Report</h5>
+            <p class="text-muted small mb-0">Courses ranked by total number of students enrolled.</p>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('admin.report_academic_performance') }}" class="card p-3 text-decoration-none text-dark h-100">
+            <h5>Academic Performance Report</h5>
+            <p class="text-muted small mb-0">Average GPA and pass rate per course.</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

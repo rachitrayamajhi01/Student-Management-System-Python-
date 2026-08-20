@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Enrolments{% endblock %}
+{% block content %}
+<h2 class="mb-4">My Current Enrolments</h2>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Course</th><th>Lecturer</th><th>Term</th><th>Schedule</th><th>Enrolled On</th><th></th></tr></thead>
+            <tbody>
+                {% for c in current %}
+                <tr>
+                    <td>{{ c.course_code }} — {{ c.course_name }}</td>
+                    <td>{{ c.lecturer_first_name }} {{ c.lecturer_last_name }}</td>
+                    <td>{{ c.semester }} {{ c.academic_year }}</td>
+                    <td>{{ c.schedule or '—' }}</td>
+                    <td>{{ c.enrolment_date }}</td>
+                    <td class="text-end">
+                        <form action="{{ url_for('student.drop', enrolment_id=c.enrolment_id) }}" method="post" data-confirm="Drop this course? You can re-enrol later if seats remain available.">
+                            <button class="btn btn-sm btn-outline-danger">Drop</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">You have no active enrolments this term.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

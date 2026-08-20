@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Academic Records{% endblock %}
+{% block content %}
+<h2 class="mb-4">Academic Records</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Cumulative GPA</div>
+            <div class="stat-number">{{ gpa_info.gpa }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Completed Credits</div>
+            <div class="stat-number">{{ gpa_info.total_credits }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Course</th><th>Credits</th><th>Term</th><th>Grade</th><th>Grade Point</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.course_code }} — {{ r.course_name }}</td>
+                    <td>{{ r.credit_hours }}</td>
+                    <td>{{ r.semester }} {{ r.academic_year }}</td>
+                    <td>{{ r.grade }}</td>
+                    <td>{{ r.grade_point }}</td>
+                    <td>{{ r.completion_status }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No academic records yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<p class="text-muted small mt-3">
+    Grade scale: A=4.00, A-=3.70, B+=3.30, B=3.00, B-=2.70, C+=2.30, C=2.00, C-=1.70, D=1.00, F=0.00.
+    GPA is calculated as the credit-hour-weighted average of grade points across all completed courses.
+</p>
+{% endblock %}

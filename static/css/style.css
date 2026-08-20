@@ -1,0 +1,65 @@
+:root {
+    --brand-navy: #10243e;
+    --brand-blue: #1f4e79;
+    --brand-accent: #2e86ab;
+    --brand-bg: #f6f8fa;
+}
+
+body {
+    background-color: var(--brand-bg);
+}
+
+.app-navbar {
+    background-color: var(--brand-navy);
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border-radius: 0.5rem;
+}
+
+.stat-card {
+    border-left: 4px solid var(--brand-accent);
+}
+
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--brand-navy);
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--brand-navy), var(--brand-blue));
+}
+
+.login-card {
+    max-width: 420px;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-navy);
+    border-color: var(--brand-navy);
+}
+
+table.table thead {
+    background-color: var(--brand-navy);
+    color: #fff;
+}
+
+.badge-status-active { background-color: #2e7d32; }
+.badge-status-inactive { background-color: #757575; }
+
+@media print {
+    .app-navbar, .no-print, footer, .alert { display: none !important; }
+}
